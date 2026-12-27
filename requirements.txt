@@ -2,5 +2,5 @@ numpy
 opencv-python
 matplotlib
 Pillow
-# only needed to download the CIFAR-10 images used as extra non-face windows:
-# tensorflow
+# tensorflow   # only to download the CIFAR-10 imgs when i ran out of negatives to test on
+
