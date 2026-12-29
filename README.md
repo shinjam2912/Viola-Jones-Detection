@@ -105,7 +105,7 @@ Run the tests: `python tests/test_modules.py` and `python tests/test_scan.py`.
 - Small cascades (8 stages) trained on about 2,400 faces at 19x19, with a limited pool of non-faces.
 - v2 fires on strong textures and edges (foliage, wood grain, paths) because its training non-faces came only from CBCL and CIFAR-10.
 - Tilted or turned heads are often missed.
-- The `min_neighbors` values were chosen on very few photos, cant really the exact values.
+- The `min_neighbors` values were chosen on very few photos, needs more experimentation.
 
 ## References
 
