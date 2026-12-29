@@ -32,9 +32,9 @@ I would say v1 is conservative (few false alarms but misses many faces), v2 is g
 On a test of 10 face photos and 10 face-free photos (settings fixed beforehand) v1 couldnt detect any of the faces, while v2 detected all 10 face photos (not always covering the whole face); tilted
 or turned heads were the worst and 13 false boxes on 5 of the 10 face-free photos. NOTE: Twenty photos is only a
 rough check, not a benchmark.
-Check out the ![results](results/fin_test_10f.png) on these 10 pics containing faces.
+Check out the results ![results](results/fin_test_10f.png) on these 10 pics containing faces.
 
-## Use the trained cascades on your own photo
+## Experimenting
 
 **Install**
 
@@ -65,24 +65,24 @@ cv2.imwrite("my_photo_detected.png", out)
 ```
 Number above each box is overlapping detections at the same spot.
 
-**Selecting  `min_neighbors`?**
+**Selecting  `min_neighbors`**
 
 - `cascade_v1.pkl` finds fewer, rarely false positives comes up. Start with `min_neighbors=10`.
 - `cascade_v2.pkl` finds more, false positives are also more. Start with `min_neighbors=30`.
-- **Raise** `min_neighbors` to remove false boxes, **lower** it to catch more faces. These starting values were
+- Raise `min_neighbors` to remove false boxes, lower it to catch more faces. These starting values were
   chosen from a handful of photos, so treat them as a starting point and adjust per photo.
 
 **Tips**
 
-- Works best on frontal, upright faces with reasonable lighting. Strongly tilted or turned heads, sunglasses and heavy shadows are often missed.
-- A face must be at least about 19 pixels wide after the photo is shrunk to 640 px.
-- For a slower, more thorough scan: `detect(gray, cascade, feats, min_neighbors=30, step=1, scale=1.1)`.
-- The cascades only work with `make_features(19, 19)` exactly as in this repo, because a trained stage refers to features by position in that list.
+- Seems to work best on frontal-upright-faces (FUF's) with normal lighting. Extreme tilted or rotated heads, shades and heavy shadows are often missed.
+- Image must be at least 19 pixels wide after the photo is shrunk to 640 px.
+- Tweak for better scan: `detect(gray, cascade, feats, min_neighbors=30, step=1, scale=1.1)`.
+- The cascades only work with `make_features(19, 19)` as provided.
 
 ## Train it yourself
 
-The notebook in `notebooks/` walks through every step with notes, from the integral image to the final tests.
-The same code is available as modules in `viola_jones/`:
+The notebook walks through every step with detailed observations.
+modules:
 
 | Module | Contents |
 |---|---|
@@ -92,37 +92,22 @@ The same code is available as modules in `viola_jones/`:
 | `data.py` | train/validation split, face augmentation, random non-face patches |
 | `detect.py` | sliding-window scan and box merging |
 
-**Data (not included in this repo):**
+**Data used:**
 
 - MIT CBCL Face Database #1: 19x19 grayscale faces and non-faces (2,429 + 4,548 for training, 472 + 23,573 for testing). Please check its terms of use.
 - CIFAR-10 images, used as an extra source of non-face windows when later stages run out of non-faces.
 
-Training the cascades is slow. Retraining will not reproduce the saved v1 and v2 exactly, because of random sampling.
-
-## Repository layout
-
-```
-notebooks/            full walkthrough with notes
-viola_jones/          the detector as Python modules
-trained_classifiers/  cascade v1 and v2 (pickled)
-results/              figures
-tests/                tests on synthetic data (no dataset needed)
-requirements.txt
-```
-
-Run the tests from the repository folder: `python tests/test_modules.py` and `python tests/test_scan.py`.
+Training the cascades took about 45mins - 1hr or more for v1 and v3(under progress). Use of random sampling should be noted.
+Run the tests: `python tests/test_modules.py` and `python tests/test_scan.py`.
 
 ## Limitations
 
 - Small cascades (8 stages) trained on about 2,400 faces at 19x19, with a limited pool of non-faces.
 - v2 fires on strong textures and edges (foliage, wood grain, paths) because its training non-faces came only from CBCL and CIFAR-10.
 - Tilted or turned heads are often missed.
-- The `min_neighbors` values were chosen on very few photos.
+- The `min_neighbors` values were chosen on very few photos, cant really the exact values.
 
 ## References
 
 - P. Viola and M. Jones, "Rapid Object Detection using a Boosted Cascade of Simple Features", CVPR 2001.
-
-## License
-
-MIT, see `LICENSE`.
+- Computerphile 
